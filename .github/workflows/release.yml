@@ -18,8 +18,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Before the tests: a run that another run handles (the push of a tag whose
+  # release is published) or a prerelease skips the tests and the release.
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.release.outputs.skip }}
+    steps:
+      - id: release
+        uses: nercone-dev/workflows/actions/release@main
+
   test:
     name: Test
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
     uses: ./.github/workflows/test.yml
 
   release:
