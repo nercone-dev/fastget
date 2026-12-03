@@ -1,0 +1,31 @@
+name: Test
+
+# The package through nercone-dev/workflows: the lock file is current and the
+# package builds, on every supported Python. Runs on pushes to main and on
+# pull requests, and is called from release.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# github.workflow is the caller's name when this runs from workflow_call;
+# "-test-" keeps this group apart from the caller's.
+concurrency:
+  group: ${{ github.workflow }}-test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    uses: nercone-dev/workflows/.github/workflows/test.yml@main
+    with:
+      test-python: true
+      python-versions: "3.8 3.9 3.10 3.11 3.12 3.13 3.14"
+      # The package has no tests yet.
+      python-test-command: ""

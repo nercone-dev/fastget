@@ -1,0 +1,39 @@
+name: Release
+
+# Runs for a vX.Y.Z tag that is pushed or a release that is published: the
+# tests of test.yml, then nercone-dev/workflows' release, which writes the
+# version, and publishes the package to PyPI and to the GitHub release.
+
+on:
+  push:
+    tags: ["v*"]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    uses: ./.github/workflows/test.yml
+
+  release:
+    name: Release
+    needs: test
+    permissions:
+      contents: write
+    uses: nercone-dev/workflows/.github/workflows/release.yml@main
+    with:
+      version: true
+      version-files: pyproject.toml
+      build-python: true
+      package: true
+      release-files: python/*
+      publish-python: true
+    secrets:
+      PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}

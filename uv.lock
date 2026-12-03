@@ -1,10 +1,10 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.8"
 
 [[package]]
 name = "nercone-fastget"
-version = "8.1.1"
+version = "9.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "nercone-modern" },
