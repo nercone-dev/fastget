@@ -33,6 +33,10 @@ jobs:
     name: Test
     needs: plan
     if: needs.plan.outputs.skip != 'true'
+    # What test.yml's test job asks for (security-events: write is for CodeQL).
+    permissions:
+      contents: read
+      security-events: write
     uses: ./.github/workflows/test.yml
 
   release:
