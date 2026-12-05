@@ -1,5 +1,3 @@
-![](assets/fastget.png)
-
 # FastGet
 High-speed File Downloading Tool
 
@@ -8,7 +6,7 @@ FastGet uses the HTTP Range header to download files in parallel by splitting th
 
 This allows for high-speed downloads in environments with high bandwidth.
 
-The downside is that it cannot be used if the server does not support the Range header, and it requires sufficient bandwidth availability on both the server and the client side.
+The downside is that it cannot download in parallel if the server does not support the Range header (it then downloads with a single request), and it requires sufficient bandwidth availability on both the server and the client side. Some servers also refuse several connections from one client at once (`429 Too Many Requests`); use `-t 1` for them.
 
 ## Usage
 ```
@@ -42,6 +40,12 @@ HTTP/2 GET https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Thread 8 DONE 533.2 MiB
 Downloaded to openSUSE-Tumbleweed-DVD-x86_64-Current.iso 4.2 GiB
 ```
+
+## Library
+FastGet can also be used from Python. See [docs/library.md](docs/library.md).
+
+## Requirements
+Python 3.10 or newer, on Linux or macOS (x86_64 or AArch64). FastGet uses [soyokaze](https://github.com/nercone-dev/soyokaze) for HTTP/1.1, HTTP/2 and HTTP/3, and soyokaze supports these platforms.
 
 ## Installation
 
