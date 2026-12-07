@@ -13,7 +13,7 @@ authors = [
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
-    "nercone-modern>=7.0.0,<8.0.0",
+    "nercone-modern>=8.0.0,<9.0.0",
     "soyokaze>=1.0.0,<2.0.0"
 ]
 classifiers = [

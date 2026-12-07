@@ -64,7 +64,7 @@ A `200` with the first response's end-to-end fields, and with `Content-Length` s
 
 ## Command line
 
-The command line uses nercone-modern 7: progress bars take their parts with `parts=` (the bar itself is `BarPart`, which used to be implicit), and `Text.measure` replaces `strip_ansi` for the width of the first line. The rate is shown in bytes with `SizeSpeedPart`. The thread bars' totals come from `FastGet.split`, so they are exact.
+The command line uses nercone-modern 8. Modern 7 made the progress bars take their parts with `parts=` (the bar itself is `BarPart`, which used to be implicit) and replaced `strip_ansi` with `Text.measure` for the width of the first line; modern 8 changes nothing the command line relies on. A bar may now leave out its total and run indeterminate, but FastGet always passes one — the size from the server, or 1 when the size is unknown, below — so the indeterminate bar is not used. The rate is shown in bytes with `SizeSpeedPart`. The thread bars' totals come from `FastGet.split`, so they are exact.
 
 Without `-o`, the output is the last segment of the URL's path, decoded and only then cut at `/`. The old code cut first and decoded after, so `%2F` became a slash again and `..%2Fx` wrote outside the current directory. `.`, `..` and an empty name become `fastget-download`.
 
