@@ -21,14 +21,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Prepares what the test job would prepare for itself (see nercone-dev/workflows, docs/build.md).
+  # macOS is left out: its runners are scarce, and its jobs prepare for themselves.
+  build:
+    name: Build
+    uses: nercone-dev/workflows/.github/workflows/build.yml@main
+    with:
+      platforms: linux-x86_64
+      python-versions: "3.10 3.11 3.12 3.13 3.14"
+      build-python: true
+
   test:
     name: Test
+    needs: build
+    # The Build makes the tests faster; it does not gate them.
+    if: ${{ !cancelled() }}
     # security-events: write is for test-codeql, which uploads to code scanning.
     permissions:
       contents: read
       security-events: write
     uses: nercone-dev/workflows/.github/workflows/test.yml@main
     with:
+      build: true
       # Instead of GitHub's default setup, which cannot leave out tests.
       test-codeql: true
       codeql-languages: actions,python
