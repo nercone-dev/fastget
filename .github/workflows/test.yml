@@ -34,15 +34,12 @@ jobs:
   test:
     name: Test
     needs: build
-    # The Build makes the tests faster; it does not gate them.
-    if: ${{ !cancelled() }}
     # security-events: write is for test-codeql, which uploads to code scanning.
     permissions:
       contents: read
       security-events: write
     uses: nercone-dev/workflows/.github/workflows/test.yml@main
     with:
-      build: true
       # Instead of GitHub's default setup, which cannot leave out tests.
       test-codeql: true
       codeql-languages: actions,python
