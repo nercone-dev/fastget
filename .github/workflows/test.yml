@@ -1,8 +1,8 @@
 name: Test
 
-# The package through nercone-dev/workflows: the lock file is current and the
-# package builds, on every supported Python. Runs on pushes to main and on
-# pull requests, and is called from release.yml.
+# The package through nercone-dev/workflows: it builds, and on every supported Python the lock
+# file is current and the tests pass. Runs on pushes to main and on pull requests, and is
+# called from release.yml.
 
 on:
   push:
@@ -10,30 +10,35 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      prebuilt:
+        description: The calling workflow has run the Build, as release.yml does.
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
-# github.workflow is the caller's name when this runs from workflow_call;
-# "-test-" keeps this group apart from the caller's.
+# github.workflow is the caller's name when this runs from workflow_call; "-test-" keeps
+# this group apart from the caller's.
 concurrency:
   group: ${{ github.workflow }}-test-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  # Prepares what the test job would prepare for itself (see nercone-dev/workflows, docs/build.md).
-  # macOS is left out: its runners are scarce, and its jobs prepare for themselves.
+  # What the tests work on (nercone-dev/workflows, docs/build.md). In a run for a release,
+  # release.yml has built it.
   build:
     name: Build
+    if: ${{ !inputs.prebuilt }}
     uses: nercone-dev/workflows/.github/workflows/build.yml@main
     with:
-      platforms: linux-x86_64
-      python-versions: "3.10 3.11 3.12 3.13 3.14"
       build-python: true
 
   test:
     name: Test
     needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     # security-events: write is for test-codeql, which uploads to code scanning.
     permissions:
       contents: read
