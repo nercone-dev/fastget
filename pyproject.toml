@@ -14,7 +14,7 @@ license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "nercone-modern>=8.0.0,<9.0.0",
-    "soyokaze>=1.0.0,<2.0.0"
+    "soyokaze>=1.0.0,<3.0.0"
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
