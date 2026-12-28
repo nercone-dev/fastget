@@ -49,7 +49,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "nercone-modern", specifier = ">=8.0.0,<9.0.0" },
-    { name = "soyokaze", specifier = ">=1.0.0,<2.0.0" },
+    { name = "soyokaze", specifier = ">=1.0.0,<3.0.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -114,13 +114,12 @@ wheels = [
 
 [[package]]
 name = "soyokaze"
-version = "1.1.0"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/df/c90bfbdaf733f91e7075d55a9ba4358a980bb30278a0f96b7900577ab9c2/soyokaze-1.1.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:90fc53c62f3efa1708184eb601a7b6e338a843da9f7bc1ed3f554d7699354296", size = 4090837, upload-time = "2026-12-05T15:06:11.05Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/25/e8757dac0b832ecb94bee35baaa4499db4414865bb0e8ac56617d8da99a3/soyokaze-1.1.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:925086dd524b6274f0c2b6d8e7c13ed0035205201ab6200ef8cf5c17a0f9ad5f", size = 3863865, upload-time = "2026-12-05T15:06:12.459Z" },
-    { url = "https://files.pythonhosted.org/packages/be/1d/6764dd22fd4638183f9e1d17507fa55bcab665895947441ae96ef05193e3/soyokaze-1.1.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:1f614a14495ba6ff146db0739d37d41ef3034f686fe617c0bd0d1dbb7acb9d5a", size = 4287783, upload-time = "2026-12-05T15:06:14.044Z" },
-    { url = "https://files.pythonhosted.org/packages/66/d1/35f50870a4c1504100a54686445c7994bb6fab9170ca6229307f39c78a6f/soyokaze-1.1.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:fb1ebf28e3f0ae9f92eee31109b33963d9a7e2843bc217eb10e28bb01c2488ab", size = 4459117, upload-time = "2026-12-05T15:06:15.504Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/2e/5042673be394a5a6ab3e437bcce5f8a51b0cedb9b9b876c5412c2a04ab14/soyokaze-2.0.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:c64d7241c90b31089889fe46eb24626ba1d279ae24939fe7e06085f0d4172e4b", size = 4167329, upload-time = "2026-12-24T16:27:26.38Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/ce/4f7b607dcf726258ab419327b0ff420f7ace621e125982d3557bb8ef27c9/soyokaze-2.0.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:18ace4b97fdb86035e3e24febbd5a53f3e6254069d2477a755e65be7450869f2", size = 4357078, upload-time = "2026-12-24T16:27:27.745Z" },
+    { url = "https://files.pythonhosted.org/packages/55/3a/cee01cd5b1aee509b2226cab859b4884f33ad7fc4def78697cc551718e1a/soyokaze-2.0.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:e65789137f21843ae7b73a03ff102484b43c4e20e4979707c22a13189d47974d", size = 4534323, upload-time = "2026-12-24T16:27:29.042Z" },
 ]
 
 [[package]]
